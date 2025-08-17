@@ -63,10 +63,6 @@ function blob_fixup() {
             sed -i "s|/data/vendor/camera/|///data/vendor/qcam/|g" "${2}"
             ;;
         vendor/lib64/libril-qc-hal-qmi.so)
-            for v in 1.{0..2}; do
-                sed -i "s|android.hardware.radio.config@${v}.so|android.hardware.radio.c_shim@${v}.so|g" "${2}"
-            done
-
             "${PATCHELF_0_17_2}" --add-needed "libril-qcril-oppo.so" "${2}"
             sed -i "s|qmi_client_send_msg_sync_with_shm|qmi_client_send_msg_sync_shim_fun|g" "${2}"
             ;;

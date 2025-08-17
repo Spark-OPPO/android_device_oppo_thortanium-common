@@ -26,6 +26,7 @@
 #
 
 import /vendor/etc/init/hw/init.qcom.usb.rc
+import /vendor/etc/init/hw/init.oppo.usb.rc
 import /vendor/etc/init/hw/init.target.rc
 import /vendor/etc/init/hw/init.device.rc
 
@@ -411,9 +412,6 @@ on property:vendor.radio.qcrild.enabled=true
     enable vendor.qcrild2
     enable vendor.dataqti
     enable vendor.dataadpl
-
-on property:init.svc.vendor.qcrild=stopped
-    stop vendor.radio-config-1-1-wrapper
 
 on property:sys.boot_completed=1
     write /dev/kmsg "Boot completed "

@@ -76,11 +76,13 @@ int main(int argc, char **argv) {
     // Pointer to ril init function in vendor ril
     const RIL_RadioFunctions *(*rilInit)(const struct RIL_Env *, int, char **);
     const char *err_str = NULL;
+    (void)err_str;
 
     // functions returned by ril init function in vendor ril
     const RIL_RadioFunctions *funcs;
 
     int i;
+    (void)i;
 
     RLOGD("**RIL Daemon Started**");
 

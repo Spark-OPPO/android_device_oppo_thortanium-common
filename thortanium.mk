@@ -6,9 +6,6 @@
 
 COMMON_PATH := device/oppo/thortanium-common
 
-# Add common definitions for Qualcomm
-$(call inherit-product, hardware/qcom-caf/common/common.mk)
-
 # Setup dalvik vm configs
 $(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
 
@@ -146,7 +143,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     libgui_vendor \
     libion.vendor \
-    libstdc++_vendor \
+    libstdc++.vendor \
     android.frameworks.displayservice@1.0.vendor
 
 # Configstore
@@ -186,8 +183,7 @@ PRODUCT_PACKAGES += \
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm@1.4.vendor \
-    android.hardware.drm-service.clearkey \
-    libprotobuf-cpp-full-3.9.1-vendorcompat
+    android.hardware.drm-service.clearkey
 
 # Filesystem
 PRODUCT_PACKAGES += \
@@ -344,7 +340,7 @@ PRODUCT_COPY_FILES += \
 
 # Protobuf
 PRODUCT_PACKAGES += \
-    libprotobuf-cpp-full-3.9.1-vendorcompat \
+    libprotobuf-cpp-full-vendorcompat \
     libprotobuf-cpp-lite-vendorcompat
 
 # QMI
@@ -373,12 +369,6 @@ PRODUCT_PACKAGES += \
     legacy_rild.sh \
     legacy_rild
 
-PRODUCT_PACKAGES += \
-    android.hardware.radio.c_shim@1.0 \
-    android.hardware.radio.c_shim@1.1 \
-    android.hardware.radio.c_shim@1.2 \
-    android.hardware.radio.config@1.1-service.wrapper
-
 # Rootdir
 PRODUCT_PACKAGES += \
     init.qcom.early_boot.sh \
@@ -390,6 +380,7 @@ PRODUCT_PACKAGES += \
     fstab.qcom \
     fstab_ramdisk.qcom \
     fpc1020.rc \
+    init.oppo.usb.rc \
     init.qcom.rc \
     init.qcom.usb.rc \
     init.recovery.qcom.rc \
@@ -441,9 +432,7 @@ PRODUCT_PACKAGES += \
 
 # USB
 PRODUCT_PACKAGES += \
-    oppo_usb_compositions.conf \
-    android.hardware.usb@1.3-service.basic \
-    android.hardware.usb.gadget@1.2-service-qti
+    android.hardware.usb@1.0-service.basic
 
 # Vibrator
 PRODUCT_PACKAGES += \
@@ -459,7 +448,7 @@ PRODUCT_COPY_FILES += \
 
 # Wifi
 PRODUCT_PACKAGES += \
-    android.hardware.wifi-service \
+    android.hardware.wifi@1.0-service \
     hostapd \
     libcld80211 \
     libwifi-hal-ctrl \
