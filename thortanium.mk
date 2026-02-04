@@ -144,7 +144,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     libgui_vendor \
     libion.vendor \
-    libstdc++_vendor \
+    libstdc++.vendor \
     android.frameworks.displayservice@1.0.vendor
 
 # Configstore
