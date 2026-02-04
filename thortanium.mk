@@ -390,6 +390,7 @@ PRODUCT_PACKAGES += \
     fstab.qcom \
     fstab_ramdisk.qcom \
     fpc1020.rc \
+    init.oppo.usb.rc \
     init.qcom.rc \
     init.qcom.usb.rc \
     init.recovery.qcom.rc \
@@ -441,9 +442,7 @@ PRODUCT_PACKAGES += \
 
 # USB
 PRODUCT_PACKAGES += \
-    oppo_usb_compositions.conf \
-    android.hardware.usb@1.3-service.basic \
-    android.hardware.usb.gadget@1.2-service-qti
+    android.hardware.usb@1.3-service.basic
 
 # Vibrator
 PRODUCT_PACKAGES += \
